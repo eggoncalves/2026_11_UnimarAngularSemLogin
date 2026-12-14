@@ -1,0 +1,113 @@
+<!-- Cabeçalho -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-0">Alunos</h1>
+    <small class="text-body-secondary">Lista atualizada em tempo real pelo Cloud Firestore</small>
+  </div>
+  <a routerLink="/alunos/novo" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Novo aluno</a>
+</div>
+
+<!-- Filtros -->
+<form class="card card-body mb-3" [formGroup]="formFiltro" (ngSubmit)="aplicarFiltro()">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label" for="tipo">Filtro</label>
+      <select id="tipo" class="form-select" formControlName="tipo">
+        @for (opcao of opcoesFiltro; track opcao.valor) {
+          <option [value]="opcao.valor">{{ opcao.rotulo }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Cada filtro mostra só os campos de que precisa -->
+    @let tipo = formFiltro.value.tipo;
+
+    @if (tipo === 'nomeComeca' || tipo === 'nomeIgual' || tipo === 'nomeDiferente') {
+      <div class="col-md-4">
+        <label class="form-label" for="texto">Nome</label>
+        <input id="texto" class="form-control" formControlName="texto" placeholder="Ex.: Mar" />
+      </div>
+    }
+
+    @if (tipo === 'idadeEntre') {
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="idadeMin">Maior que</label>
+        <input id="idadeMin" type="number" class="form-control" formControlName="idadeMin" />
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="idadeMax">Até (inclusive)</label>
+        <input id="idadeMax" type="number" class="form-control" formControlName="idadeMax" />
+      </div>
+    }
+
+    @if (tipo === 'idadeEm' || tipo === 'idadeForaDe') {
+      <div class="col-md-4">
+        <label class="form-label" for="idades">Idades (separadas por vírgula)</label>
+        <input id="idades" class="form-control" formControlName="idades" placeholder="19, 21" />
+      </div>
+    }
+
+    @if (tipo === 'limite') {
+      <div class="col-md-2">
+        <label class="form-label" for="limite">Quantidade</label>
+        <input id="limite" type="number" min="1" class="form-control" formControlName="limite" />
+      </div>
+    }
+
+    <div class="col-md-auto d-flex gap-2">
+      <button type="submit" class="btn btn-outline-primary"><i class="bi bi-funnel"></i> Aplicar</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="limparFiltro()">Limpar</button>
+    </div>
+  </div>
+</form>
+
+<!-- Mensagem de erro -->
+@if (erro()) {
+  <div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> {{ erro() }}</div>
+}
+
+<!-- Tabela -->
+<div class="card">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+      <tr>
+        <th>Nome</th>
+        <th>E-mail</th>
+        <th>Matrícula</th>
+        <th class="text-end">Idade</th>
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (carregando()) {
+        <tr>
+          <td colspan="5" class="text-center py-4">
+            <span class="spinner-border spinner-border-sm"></span> Carregando...
+          </td>
+        </tr>
+      } @else {
+        @for (aluno of alunos(); track aluno.id) {
+          <tr>
+            <td>{{ aluno.nome }}</td>
+            <td>{{ aluno.email }}</td>
+            <td>{{ aluno.matricula }}</td>
+            <td class="text-end">{{ aluno.idade }}</td>
+            <td class="text-end text-nowrap">
+              <a [routerLink]="['/alunos', aluno.id, 'editar']" class="btn btn-sm btn-outline-secondary" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button type="button" class="btn btn-sm btn-outline-danger ms-1" title="Excluir" (click)="excluir(aluno)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-center text-body-secondary py-4">Nenhum aluno encontrado.</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+  <div class="card-footer small text-body-secondary">{{ alunos().length }} aluno(s)</div>
+</div>

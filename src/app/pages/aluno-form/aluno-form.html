@@ -1,0 +1,48 @@
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h1 class="h3 mb-3">{{ id() ? 'Editar aluno' : 'Novo aluno' }}</h1>
+
+    @if (erro()) {
+      <div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> {{ erro() }}</div>
+    }
+
+    <form class="card card-body" [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="nome">Nome</label>
+        <input id="nome" class="form-control" formControlName="nome" [class.is-invalid]="invalido('nome')" />
+        <div class="invalid-feedback">Informe o nome (até 100 caracteres).</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="email">E-mail</label>
+        <input id="email" type="email" class="form-control" formControlName="email" [class.is-invalid]="invalido('email')" />
+        <div class="invalid-feedback">Informe um e-mail válido.</div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8 mb-3">
+          <label class="form-label" for="matricula">Matrícula</label>
+          <input id="matricula" class="form-control" formControlName="matricula" [class.is-invalid]="invalido('matricula')" />
+          <div class="invalid-feedback">Informe a matrícula (até 50 caracteres).</div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="idade">Idade</label>
+          <input id="idade" type="number" class="form-control" formControlName="idade" [class.is-invalid]="invalido('idade')" />
+          <div class="invalid-feedback">Idade inteira entre 0 e 150.</div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="salvando()">
+          @if (salvando()) {
+            <span class="spinner-border spinner-border-sm"></span>
+          } @else {
+            <i class="bi bi-check-lg"></i>
+          }
+          Salvar
+        </button>
+        <a routerLink="/alunos" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<nav class="navbar navbar-expand bg-dark mb-4" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/alunos">
+      <i class="bi bi-fire text-warning"></i> Alunos Firebase
+    </a>
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/alunos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Lista</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/alunos/novo" routerLinkActive="active">Novo</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container pb-5">
+  <router-outlet />
+</main>
